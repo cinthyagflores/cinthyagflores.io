@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Actividad 3 — Diseño de Front End</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root{
+      --negro:#0B0C10;
+      --morado:#4B0082;
+      --azul:#1C39BB;
+      --turquesa:#3ABAC7;
+      --dorado:#E0C97F;
+      --blanco:#F4F4F4;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{
+      background: radial-gradient(1200px 600px at 50% -10%, rgba(75,0,130,.18), transparent 60%) var(--negro);
+      color:var(--blanco);
+      font-family: ui-serif, Georgia, "Times New Roman", serif;
+      line-height:1.55;
+      letter-spacing:.2px;
+    }
+    header{
+      position:relative;
+      padding:28px 18px 22px;
+      text-align:center;
+      border-bottom:1px solid rgba(224,201,127,.5);
+      background:
+        radial-gradient(800px 200px at 50% 0%, rgba(58,186,199,.15), transparent 60%),
+        linear-gradient(180deg, rgba(11,12,16,.85) 0%, rgba(11,12,16,.65) 100%);
+    }
+    header h1{
+      margin:0 0 6px;
+      font-size:1.9rem;
+      color:var(--morado);
+      letter-spacing:.6px;
+      text-shadow:0 0 10px rgba(75,0,130,.25);
+    }
+    .inicio{
+      margin:0 auto 10px;
+      max-width:900px;
+      font-size:.98rem;
+      opacity:.95;
+    }
+    .presentacion{
+      margin:10px auto 0;
+      display:flex; flex-wrap:wrap; gap:10px 18px;
+      justify-content:center;
+      font-size:.92rem;
+    }
+    .presentacion b{color:var(--dorado); font-weight:600}
+
+    section.tarot{
+      padding:20px clamp(12px, 4vw, 28px) 34px;
+      display:grid;
+      gap:16px;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    }
+
+    article.carta{
+      position:relative;
+      border:1.5px solid var(--dorado);
+      border-radius:14px;
+      background:rgba(12,12,18,.55);
+      overflow:hidden;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+      box-shadow: 0 0 0 rgba(0,0,0,0);
+      isolation:isolate;
+    }
+    article.carta::before{
+      /* gradiente de seleccion turquesa */
+      content:"";
+      position:absolute; inset:-2px;
+      background:radial-gradient(70% 60% at 50% 35%, rgba(75,0,130,.25), transparent 70%);
+      z-index:0;
+    }
+    article.carta:hover{
+      transform: translateY(-4px);
+      box-shadow: 0 0 26px rgba(58,186,199,.32);
+      border-color: var(--turquesa);
+    }
+    .media{
+      aspect-ratio:2/3;
+      position:relative;
+      z-index:1;
+    }
+    .media img{ width:100%; height:100%; object-fit:cover; display:block; filter:contrast(1.03) }
+    .info{
+      position:absolute; left:0; right:0; bottom:0; z-index:2;
+      padding:.85rem .95rem 1rem;
+      background: linear-gradient(180deg, rgba(11,12,16,0) 0%, rgba(11,12,16,.85) 42%, rgba(11,12,16,.96) 100%);
+      border-top:1px solid rgba(224,201,127,.38);
+    }
+    .titulo{
+      margin:0 0 .35rem;
+      font-size:1.05rem;
+      color:var(--morado);
+      letter-spacing:.3px;
+      display:flex; align-items:center; gap:.5rem;
+      text-shadow:0 0 8px rgba(75,0,130,.25);
+    }
+    .desc{ margin:0; font-size:.94rem; opacity:.95 }
+    footer{
+      border-top:1px solid rgba(224,201,127,.5);
+      text-align:center;
+      padding:12px 16px 18px;
+      font-size:.9rem;
+    }
+
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Aspectos sobre mí</h1>
+    <p class="inicio">En la presente página simbolizo aspectos sobre mí y mis gustos con arcanos, no como algo espiritual, sino como arquetipos. </p>
+    <div class="presentacion">
+      <span><b>Materia:</b> Diseño de Front End</span>
+      <span><b>Maestra:</b> Alexia Isabel Carrazco Sánchez</span>
+      <span><b>Actividad:</b> 3</span>
+      <span><b>Alumna:</b> Cinthya Guadalupe Flores Vidal</span>
+    </div>
+  </header>
+  <section class="tarot">
+    <article class="carta">
+      <picture class="media">
+        <img src="images/luna.png" alt="La Luna" />
+      </picture>
+      <div class="info">
+        <h2 class="titulo">Bandas favoritas</h2>
+        <p class="desc">Radiohead y R.E.M.</p>
+      </div>
+    </article>
+    <article class="carta">
+      <picture class="media">
+        <img src="images/estrella.png" />
+      </picture>
+      <div class="info">
+        <h2 class="titulo">Hobbies</h2>
+        <p class="desc">Danza y dibujo</p>
+      </div>
+    </article>
+    <article class="carta">
+      <picture class="media">
+        <img src="images/emperatriz.png" />
+      </picture>
+      <div class="info">
+        <h2 class="titulo">Oficio</h2>
+        <p class="desc">Manicurista</p>
+      </div>
+    </article>
+    <article class="carta">
+      <picture class="media">
+        <img src="images/carro.png" />
+      </picture>
+      <div class="info">
+        <h2 class="titulo">Película</h2>
+        <p class="desc">Mad Max: Fury Road </p>
+      </div>
+    </article>
+    <article class="carta">
+      <picture class="media">
+        <img src="images/loco.png" />
+      </picture>
+      <div class="info">
+        <h2 class="titulo">Ánime</h2>
+        <p class="desc">Hunter × Hunter</p>
+      </div>
+    </article>
+    <article class="carta">
+      <picture class="media">
+        <img src="images/torre.png" />
+      </picture>
+      <div class="info">
+        <h2 class="titulo">Serie</h2>
+        <p class="desc">Mad Men</p>
+      </div>
+    </article>
+    <article class="carta">
+      <picture class="media">
+        <img src="images/ruedafortuna.png" />
+      </picture>
+      <div class="info">
+        <h2 class="titulo">Pensamiento</h2>
+        <p class="desc">Amor Fati: ciclos inevitables y aceptación.</p>
+      </div>
+    </article>
+    <article class="carta">
+      <picture class="media">
+        <img src="images/mago.png" />
+      </picture>
+      <div class="info">
+        <h2 class="titulo">Bebida</h2>
+        <p class="desc">Café</p>
+      </div>
+    </article>
+    <article class="carta">
+      <picture class="media">
+        <img src="images/sacerdotisa.png" />
+      </picture>
+      <div class="info">
+        <h2 class="titulo">Estética</h2>
+        <p class="desc">Art Nouveau.</p>
+      </div>
+    </article>
+  </section>
+  <footer>
+    Actividad 3.  Diseño de Front End.  Cinthya Guadalupe Flores Vidal. Hermosillo, Sonora a 21 de agosto de 2025.
+  </footer>
+</body>
+</html>
+
